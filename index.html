@@ -114,7 +114,7 @@ em{color:#a6400d;font:600 13px Arial;background:#fff2e6;padding:3px 7px;border-r
   "184310",
   "2025",
   "10.1103/PhysRevB.111.184310",
-  "fig2-000"
+  "gk-lorentz"
  ],
  [
   "Radiative thermal diode driven by the synergy between isotope engineering and lattice thermal expansion",
@@ -144,7 +144,7 @@ em{color:#a6400d;font:600 13px Arial;background:#fff2e6;padding:3px 7px;border-r
   "100082",
   2023,
   "10.1016/j.geits.2023.100082",
-  "p1-000"
+  "battery-soh"
  ],
  [
   "A novel method of discharge capacity prediction based on simplified electrochemical model-aging mechanism for lithium-ion batteries",
@@ -165,16 +165,6 @@ em{color:#a6400d;font:600 13px Arial;background:#fff2e6;padding:3px 7px;border-r
   2022,
   "10.1002/adom.202202031",
   "aom"
- ],
- [
-  "Atomistic effects on near-field radiative heat transfer between GaN/AlN superlattices",
-  "Wei-Zhe Yuan, Yangyu Guo, Hong-Liang Yi",
-  "Manuscript",
-  "",
-  "",
-  2026,
-  "",
-  "nf"
  ],
  [
   "Phonon transport in anisotropic semiconductor thin films by ab initio Boltzmann equation",
@@ -224,7 +214,7 @@ function render(filter=0){
  if(!v&&!extra){html+='<h2>Manuscripts</h2>';extra=true}
  let url=doi?'https://doi.org/'+doi:'';
  let cover=f==='aom'||f==='jap';
- html+='<article class="'+(f?'':'text')+'">'+(f?'<button class="preview" data-img="'+i+'"><img src="'+f+'.jpg" alt="'+(cover?'Journal cover':'Figure')+' · '+t+'"></button>':'')+'<div><h3>'+(url?'<a href="'+url+'">'+t+'</a>':t)+'</h3>'+names.map(n=>isMe(n)?'<b>'+n+'</b>':n).join(', ')+'<p><i>'+j+'</i>'+(v?' <b>'+v+'</b>, '+p:'')+' ('+y+') '+(cover?'<em>Cover paper</em>':'')+'</p>'+(url?'<a href="'+url+'">Paper ↗</a>':'')+(v?'<button data-cite="'+i+'" style="margin-left:'+(url?16:0)+'px">BibTeX</button>':'')+'</div></article>'
+ html+='<article class="'+(f?'':'text')+'">'+(f?'<button class="preview" data-img="'+i+'"><img src="'+f+'.jpg" alt="'+(cover?'Journal cover':f==='battery-soh'?'Measured and simulated SOH at 1C and 2C':f==='gk-lorentz'?'Green–Kubo and Lorentz spectra for MgO and LiH':'Figure')+' · '+t+'"></button>':'')+'<div><h3>'+(url?'<a href="'+url+'">'+t+'</a>':t)+'</h3>'+names.map(n=>isMe(n)?'<b>'+n+'</b>':n).join(', ')+'<p><i>'+j+'</i>'+(v?' <b>'+v+'</b>, '+p:'')+' ('+y+') '+(cover?'<em>Cover paper</em>':'')+'</p>'+(url?'<a href="'+url+'">Paper ↗</a>':'')+(v?'<button data-cite="'+i+'" style="margin-left:'+(url?16:0)+'px">BibTeX</button>':'')+'</div></article>'
  });
  $('#list').innerHTML=html;
 }
