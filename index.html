@@ -47,6 +47,17 @@ em{color:#a6400d;font:600 13px Arial;background:#fff2e6;padding:3px 7px;border-r
   "mtp"
  ],
  [
+  "Cascaded electrocaloric cooling enabled by graphene-gated near-field radiative thermal switching",
+  "Nuo Wang, Jiwei Guo, Yiqiang Jiang, Wei-Zhe Yuan, Cheng Sun, Sukumar Natarajan",
+  "International Communications in Heat and Mass Transfer",
+  "",
+  "",
+  2026,
+  "",
+  "ec-switch",
+  "Accepted December 27, 2026"
+ ],
+ [
   "Dynamic charges effect on infrared dielectric response of polar materials",
   "Wei-Zhe Yuan, Yangyu Guo, Hong-Liang Yi",
   "Journal of Applied Physics",
@@ -167,17 +178,17 @@ em{color:#a6400d;font:600 13px Arial;background:#fff2e6;padding:3px 7px;border-r
   "aom"
  ],
  [
-  "Phonon transport in anisotropic semiconductor thin films by ab initio Boltzmann equation",
-  "K. Zhang, W. Liu, W. Z. Yuan, Y. Guo",
-  "Under review",
+  "Atomistic effects on near-field radiative heat transfer between GaN/AlN superlattices",
+  "Wei-Zhe Yuan, Yangyu Guo, Hong-Liang Yi",
+  "Submitted",
   "",
   "",
   2026
  ],
  [
-  "Cascaded electrocaloric cooling enabled by graphene-gated near-field radiative thermal switching",
-  "N. Wang, J. Guo, Y. Jiang, W. Z. Yuan, C. Sun, S. Natarajan",
-  "International Communications in Heat and Mass Transfer",
+  "Phonon transport in anisotropic semiconductor thin films by ab initio Boltzmann equation",
+  "K. Zhang, W. Liu, W. Z. Yuan, Y. Guo",
+  "Under review",
   "",
   "",
   2026
@@ -208,13 +219,13 @@ const cite=$('dialog'),viewer=$('#viewer');
 function render(filter=0){
  $('.filters').innerHTML=['All','First author','Co-author'].map((t,i)=>'<button data-id="'+i+'" aria-pressed="'+(i===filter)+'">'+t+'</button>').join('');
  let html='',extra=false;
- papers.forEach(([t,a,j,v,p,y,doi,f],i)=>{
+ papers.forEach(([t,a,j,v,p,y,doi,f,status],i)=>{
  let names=a.split(', ');
  if(filter&&filter!==(isMe(names[0])?1:2))return;
- if(!v&&!extra){html+='<h2>Manuscripts</h2>';extra=true}
+ if(!v&&!status&&!extra){html+='<h2>Manuscripts</h2>';extra=true}
  let url=doi?'https://doi.org/'+doi:'';
  let cover=f==='aom'||f==='jap';
- html+='<article class="'+(f?'':'text')+'">'+(f?'<button class="preview" data-img="'+i+'"><img src="'+f+'.jpg" alt="'+(cover?'Journal cover':f==='battery-soh'?'Measured and simulated SOH at 1C and 2C':f==='gk-lorentz'?'Green–Kubo and Lorentz spectra for MgO and LiH':'Figure')+' · '+t+'"></button>':'')+'<div><h3>'+(url?'<a href="'+url+'">'+t+'</a>':t)+'</h3>'+names.map(n=>isMe(n)?'<b>'+n+'</b>':n).join(', ')+'<p><i>'+j+'</i>'+(v?' <b>'+v+'</b>, '+p:'')+' ('+y+') '+(cover?'<em>Cover paper</em>':'')+'</p>'+(url?'<a href="'+url+'">Paper ↗</a>':'')+(v?'<button data-cite="'+i+'" style="margin-left:'+(url?16:0)+'px">BibTeX</button>':'')+'</div></article>'
+ html+='<article class="'+(f?'':'text')+'">'+(f?'<button class="preview" data-img="'+i+'"><img src="'+f+'.jpg" alt="'+(cover?'Journal cover':f==='ec-switch'?'Cascaded electrocaloric cooling with graphene thermal switches':f==='battery-soh'?'Measured and simulated SOH at 1C and 2C':f==='gk-lorentz'?'Green–Kubo and Lorentz spectra for MgO and LiH':'Figure')+' · '+t+'"></button>':'')+'<div><h3>'+(url?'<a href="'+url+'">'+t+'</a>':t)+'</h3>'+names.map(n=>isMe(n)?'<b>'+n+'</b>':n).join(', ')+'<p><i>'+j+'</i>'+(v?' <b>'+v+'</b>, '+p:'')+(status?' <em>'+status+'</em>':' ('+y+') ')+(cover?'<em>Cover paper</em>':'')+'</p>'+(url?'<a href="'+url+'">Paper ↗</a>':'')+(v?'<button data-cite="'+i+'" style="margin-left:'+(url?16:0)+'px">BibTeX</button>':'')+'</div></article>'
  });
  $('#list').innerHTML=html;
 }
